@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="style.css" type="text/css" media="all" />
+<title> pharmacy  </title>
+</head>
+<body>
+ <div class="nav_par">
+   <div class="div_photo">
+     <img class="photo" src="IMG-20250407-WA0003.jpg" alt="صورة المستخدم">
+   </div>
+   <p class="p_nav">
+     mahmoud abdelrhman
+   </p>
+   <div class="nav-buttons">
+     <button id="showSales" class="nav-btn active">واجهة البيع</button>
+     <button id="showInventory" class="nav-btn">واجهة الجرد</button>
+     <button id="showData" class="nav-btn">عرض البيانات</button>
+   </div>
+ </div>
+ 
+<!-- واجهة البيع -->
+<div id="salesContainer" class="container active">
+  <!-- قسم الباركود في البيع -->
+
+ <div class="barcode-section">
+    <h3>مسح الباركود</h3>
+    
+    
+    
+    
+    
+    <div class="barcode_scanner">
+    <video class="v_qr" id="inventoryBarcodeScanner" width="100%" height="100%" style="border: 2px solid var(--accent); border-radius: 10px;"></video>
+      
+      
+      <div class="scanner_controls">
+        <button id="startScanner" class="butn">تشغيل الماسح</button>
+        
+        <button id="stopScanner" class="butn" style="background: var(--danger);">إيقاف الماسح</button>
+        <button id="switchCamera" class="butn" style="background: var(--info);">تبديل الكاميرا</button>
+      </div>
+      
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </div>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="sell">
+    <select id="medSelect">
+      <option value="">اختر دواء من المخزون</option>
+    </select>
+    <input type="number" placeholder="الكمية" id="medQuantity" min="1">
+    <input type="text" placeholder="النوع" id="medType" readonly>
+    <input type="number" placeholder="السعر" id="medPrice" step="0.01" min="0" readonly>
+    <input type="text" placeholder="الباركود" id="medBarcode" readonly>
+    <button class="butn" type="button" id="addToCartBtn">إضافة للسلة</button>
+  </div>
+  
+  
+  
+  
+   
+  
+  
+  
+  
+  
+  
+  <div class="cart-summary">
+    <h3>إجمالي سلة المبيعات</h3>
+    <div class="cart-total" id="cartTotal">0.00 ج.م</div>
+    <button class="butn" type="button" id="completeSaleBtn" style="margin-top: 15px; width: 200px;">إتمام البيع</button>
+  </div>
+  
+  <div class="table_sell">
+    <table class="sell_1">
+      <thead>
+        <tr>
+          <th>اسم الدواء</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+          <th>النوع</th>
+          <th>الباركود</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="salesTableBody"></tbody>
+    </table>
+  </div>
+  
+  <div class="sales-summary">
+    <div class="summary-item">
+      <div>عدد الأدوية المباعة</div>
+      <div class="summary-value" id="totalItems">0</div>
+    </div>
+    <div class="summary-item">
+      <div>إجمالي المبيعات</div>
+      <div class="summary-value" id="totalSales">0.00 ج.م</div>
+    </div>
+    <div class="summary-item">
+      <div>أعلى مبيع</div>
+      <div class="summary-value" id="bestSeller">-</div>
+    </div>
+  </div>
+</div>
+
+<!-- واجهة الجرد -->
+<div id="inventoryContainer" class="container">
+  <!-- قسم الباركود في الجرد -->
+  <div class="barcode-section">
+    <h3>إضافة دواء جديد بالباركود</h3>
+    <div class="barcode-scanner">
+      <video class="v_qr" id="inventoryBarcodeScanner" width="100%" height="100%" style="border: 2px solid var(--accent); border-radius: 10px;"></video>
+      <div id="scanner_controls">
+        <button id="startInventoryScanner" class="butn">تشغيل الماسح</button>
+        <button id="stopInventoryScanner" class="butn" style="background: var(--danger);">إيقاف الماسح</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="inputs">
+    <input type="text" class="name" placeholder="اسم الدواء" id="inventoryName" required>
+    <input type="text" class="type" placeholder="نوع الدواء" id="inventoryType" required>
+    <input type="text" class="barcode" placeholder="الباركود" id="inventoryBarcode">
+    <input type="number" class="quantity" placeholder="عدد العلب" id="inventoryBoxes" min="1" required>
+    <input type="number" class="strips" placeholder="عدد الشرائط في العلبة" id="stripsPerBox" min="1" required>
+    <input type="number" class="stripPrice" placeholder="سعر الشريط" id="stripPrice" min="0" step="0.01" required>
+    <input type="number" class="price" placeholder="سعر العلبة" id="boxPrice" min="0" step="0.01" readonly>
+    <button class="add" id="addInventoryBtn">إضافة</button>
+  </div>
+  
+  <div class="search-container">
+    <input type="text" class="search" placeholder="بحث عن دواء..." id="inventorySearch">
+    <button class="search-btn" id="inventorySearchBtn">بحث</button>
+    <input type="text" class="search" placeholder="بحث بالباركود..." id="barcodeSearch">
+    <button class="search-btn" id="barcodeSearchBtn">بحث بالباركود</button>
+  </div>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>اسم الدواء</th>
+        <th>النوع</th>
+        <th>الباركود</th>
+        <th>عدد العلب</th>
+        <th>شرائط في العلبة</th>
+        <th>إجمالي الشرائط</th>
+        <th>سعر العلبة</th>
+        <th>سعر الشريط</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody class="table-body" id="inventoryTableBody"></tbody>
+  </table>
+</div>
+
+<!-- واجهة عرض البيانات -->
+<div id="dataContainer" class="container">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="inventoryData">بيانات المخزون</button>
+    <button class="tab-btn" data-tab="salesData">بيانات المبيعات</button>
+  </div>
+  
+  <div id="inventoryData" class="data-view active">
+    <div class="search-container">
+      <input type="text" class="search" placeholder="بحث في المخزون..." id="inventoryDataSearch">
+      <button class="search-btn" id="inventoryDataSearchBtn">بحث</button>
+      <input type="text" class="search" placeholder="بحث بالباركود..." id="inventoryBarcodeDataSearch">
+      <button class="search-btn" id="inventoryBarcodeDataSearchBtn">بحث بالباركود</button>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>اسم الدواء</th>
+          <th>النوع</th>
+          <th>الباركود</th>
+          <th>عدد العلب</th>
+          <th>شرائط في العلبة</th>
+          <th>إجمالي الشرائط</th>
+          <th>سعر العلبة</th>
+          <th>سعر الشريط</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryDataBody"></tbody>
+    </table>
+  </div>
+  
+  <div id="salesData" class="data-view">
+    <div class="search-container">
+      <input type="text" class="search" placeholder="بحث في المبيعات..." id="salesDataSearch">
+      <button class="search-btn" id="salesDataSearchBtn">بحث</button>
+      <input type="text" class="search" placeholder="بحث بالباركود..." id="salesBarcodeDataSearch">
+      <button class="search-btn" id="salesBarcodeDataSearchBtn">بحث بالباركود</button>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>اسم الدواء</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+          <th>النوع</th>
+          <th>الباركود</th>
+          <th>التاريخ</th>
+        </tr>
+      </thead>
+      <tbody id="salesDataBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- نافذة التعديل -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">تعديل بيانات الدواء</h3>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <input type="text" class="modal-input" id="editName" placeholder="اسم الدواء">
+      <input type="text" class="modal-input" id="editType" placeholder="نوع الدواء">
+      <input type="text" class="modal-input" id="editBarcode" placeholder="الباركود">
+      <input type="number" class="modal-input" id="editBoxes" placeholder="عدد العلب" min="1">
+      <input type="number" class="modal-input" id="editStripsPerBox" placeholder="شرائط في العلبة" min="1">
+      <input type="number" class="modal-input" id="editStripPrice" placeholder="سعر الشريط" step="0.01" min="0">
+      <input type="number" class="modal-input" id="editBoxPrice" placeholder="سعر العلبة" step="0.01" min="0" readonly>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn confirm-btn" id="confirmEditBtn">تأكيد</button>
+      <button class="modal-btn cancel-btn" id="cancelEditBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الحذف -->
+<div id="deleteModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">حذف الدواء</h3>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>هل أنت متأكد من أنك تريد حذف هذا الدواء؟</p>
+      <p id="deleteItemName" style="font-weight: bold; color: var(--accent); margin-top: 10px;"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn confirm-btn" id="confirmDeleteBtn">تأكيد الحذف</button>
+      <button class="modal-btn cancel-btn" id="cancelDeleteBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة مردودات المبيعات -->
+<div id="returnModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">استرداد مبيعات</h3>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>حدد كمية الاسترداد للدواء:</p>
+      <p id="returnItemName" style="font-weight: bold; color: var(--accent); margin: 10px 0;"></p>
+      <input type="number" class="modal-input" id="returnQuantity" placeholder="الكمية المراد استردادها" min="1">
+      <p id="maxReturn" style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 5px;"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn confirm-btn" id="confirmReturnBtn">تأكيد الاسترداد</button>
+      <button class="modal-btn cancel-btn" id="cancelReturnBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<script src="main.js">
+// JavaScript code will be here
+</script>
+
+</body>
+</html>
